@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chatbot Service — add an AI chatbot to any website in 60 seconds</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  :root{
+    --bg:#0b1220;--panel:#0f172a;--ink:#e2e8f0;--muted:#94a3b8;
+    --line:#1e293b;--accent:#3b82f6;--accent-2:#60a5fa;--ok:#22c55e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:var(--accent-2);text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  .nav{padding:18px 0;border-bottom:1px solid var(--line)}
+  .nav .row{display:flex;align-items:center}
+  .brand{font-weight:700;font-size:18px}
+  .brand .dot{display:inline-block;width:10px;height:10px;background:var(--accent);border-radius:50%;margin-right:8px;vertical-align:middle}
+
+  .hero{padding:80px 0 40px;text-align:center}
+  .hero h1{font-size:46px;line-height:1.1;margin:0 0 16px;letter-spacing:-.5px}
+  .hero h1 .grad{background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin:24px 0}
+  .card h2{margin:0 0 14px;font-size:22px}
+
+  form{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=text]{
+    flex:1;min-width:220px;background:#0b1220;border:1px solid var(--line);
+    color:var(--ink);padding:14px 16px;border-radius:10px;font-size:16px;outline:0;
+  }
+  input[type=text]:focus{border-color:var(--accent)}
+  button{
+    background:var(--accent);color:#fff;border:0;padding:14px 22px;border-radius:10px;
+    font-size:16px;font-weight:600;cursor:pointer;
+  }
+  button:hover{background:var(--accent-2)}
+  button:disabled{opacity:.6;cursor:not-allowed}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .step .num{display:inline-block;background:var(--accent);color:#fff;font-weight:700;width:26px;height:26px;border-radius:50%;line-height:26px;text-align:center;margin-bottom:8px}
+  .step h3{margin:6px 0 6px;font-size:18px}
+  .step p{color:var(--muted);margin:0;font-size:14px}
+
+  .err{color:#fca5a5;margin-top:8px;font-size:14px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:30px 0 60px}
+  @media(max-width:760px){.features{grid-template-columns:1fr}}
+  .feat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .feat h3{margin:0 0 6px;font-size:16px}
+  .feat p{margin:0;color:var(--muted);font-size:14px}
+
+  footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap row">
+  <div class="brand"><span class="dot"></span>Chatbot Service</div>
+</div></nav>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Add an AI chatbot to any website<br/><span class="grad">in 60 seconds.</span></h1>
+    <p>Upload a document about your site. Paste one line of HTML. We answer your visitors' questions — grounded in your doc, nothing else.</p>
+  </div>
+
+  <div class="card">
+    <h2>Create your chatbot</h2>
+    <p style="color:var(--muted);margin:0 0 14px">Give it a name (your website's name works). You'll get a dashboard URL — bookmark it.</p>
+    <form id="createForm">
+      <input id="siteName" type="text" placeholder="e.g. Brewline Cafe" required maxlength="120" />
+      <button type="submit" id="submitBtn">Create chatbot →</button>
+    </form>
+    <div id="err" class="err"></div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><span class="num">1</span><h3>Create</h3><p>One field, one click. No sign-up form, no credit card.</p></div>
+    <div class="step"><span class="num">2</span><h3>Upload</h3><p>Drop a PDF, TXT, or Markdown describing your site.</p></div>
+    <div class="step"><span class="num">3</span><h3>Embed</h3><p>Paste a single &lt;script&gt; tag on your HTML page.</p></div>
+  </div>
+
+  <div class="features">
+    <div class="feat"><h3>📄 Grounded answers</h3><p>The bot only uses your uploaded document. Off-topic questions get a polite redirect.</p></div>
+    <div class="feat"><h3>⚡ Zero-config widget</h3><p>The script auto-detects everything. Works on localhost, ngrok, and production unchanged.</p></div>
+    <div class="feat"><h3>💬 Conversation memory</h3><p>Sessions persist across page reloads. Every message is saved.</p></div>
+  </div>
+
+</div>
+
+<footer>Powered by Claude Haiku · A demo BaaS for the chatbot service project.</footer>
+
+<script>
+  const form = document.getElementById("createForm");
+  const errEl = document.getElementById("err");
+  const btn = document.getElementById("submitBtn");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errEl.textContent = "";
+    const name = document.getElementById("siteName").value.trim();
+    if (!name) return;
+    btn.disabled = true;
+    btn.textContent = "Creating...";
+    try {
+      const res = await fetch("/sites", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        errEl.textContent = data.detail || "Could not create site.";
+        btn.disabled = false; btn.textContent = "Create chatbot →";
+        return;
+      }
+      window.location.href = "/admin?siteId=" + data.id;
+    } catch (e) {
+      errEl.textContent = "Network error: " + e.message;
+      btn.disabled = false; btn.textContent = "Create chatbot →";
+    }
+  });
+</script>
+</body>
+</html>

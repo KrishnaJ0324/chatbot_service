@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Brewline Cafe — Coffee, Bakes & Calm</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fbf6ef;
+    --ink:#2a1f17;
+    --muted:#6b5b4d;
+    --accent:#8a4b2a;
+    --accent-2:#c97a4a;
+    --card:#fffaf2;
+    --line:#e8dcc8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:.2px;margin:0 0 8px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* nav */
+  .nav{
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:saturate(160%) blur(8px);
+    background:rgba(251,246,239,.85);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px}
+  .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:22px}
+  .brand span{color:var(--accent-2)}
+  .nav a.link{color:var(--ink);font-weight:500;font-size:15px}
+  .nav .spacer{flex:1}
+
+  /* hero */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(42,31,23,.55), rgba(42,31,23,.55)),
+      url('https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=1600&q=70') center/cover no-repeat;
+    color:#fff;
+    padding:120px 20px 140px;
+    text-align:center;
+  }
+  .hero h1{font-size:56px;line-height:1.1;color:#fff;margin-bottom:14px}
+  .hero p{max-width:640px;margin:0 auto;color:#f5e9d8;font-size:18px}
+  .hero .tag{
+    display:inline-block;border:1px solid rgba(255,255,255,.5);
+    padding:6px 14px;border-radius:99px;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;margin-bottom:18px;color:#fff
+  }
+
+  /* sections */
+  section{max-width:1100px;margin:0 auto;padding:64px 20px}
+  .eyebrow{
+    display:inline-block;color:var(--accent);font-weight:600;font-size:13px;
+    letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px
+  }
+  h2{font-size:36px}
+
+  /* menu */
+  .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
+  @media(max-width:760px){.menu-grid{grid-template-columns:1fr}}
+  .menu-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px;
+    box-shadow:0 1px 0 rgba(0,0,0,.02);
+  }
+  .menu-card h3{font-size:22px;color:var(--accent);margin-bottom:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+  .item{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0}
+  .item + .item{border-top:1px solid var(--line)}
+  .item .name{font-weight:600}
+  .item .desc{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+  .price{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);white-space:nowrap}
+  .price small{color:var(--muted);font-weight:400}
+
+  /* feature row */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+  @media(max-width:760px){.features{grid-template-columns:1fr}}
+  .feature{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;
+  }
+  .feature .ico{font-size:30px;margin-bottom:8px;display:block}
+  .feature h3{font-size:18px;color:var(--ink)}
+  .feature p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+  /* hours / contact */
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+  @media(max-width:760px){.info{grid-template-columns:1fr}}
+  .info .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .hours{list-style:none;padding:0;margin:8px 0 0}
+  .hours li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .hours li:last-child{border-bottom:0}
+
+  /* footer */
+  footer{
+    text-align:center;color:var(--muted);font-size:14px;
+    padding:36px 20px;border-top:1px solid var(--line);background:#f4ead9
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">Brew<span>line</span> Cafe</div>
+    <div class="spacer"></div>
+    <a class="link" href="#menu">Menu</a>
+    <a class="link" href="#about">About</a>
+    <a class="link" href="#visit">Visit</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="tag">Est. 2019 · Bengaluru</div>
+  <h1>Slow coffee.<br/>Warm bakes. Quiet corners.</h1>
+  <p>A neighbourhood cafe pouring single-origin coffee, baking sourdough every morning, and keeping the wifi fast and the music soft.</p>
+</header>
+
+<section id="about">
+  <span class="eyebrow">Our story</span>
+  <h2>Hand-roasted, hand-poured, hand-written menus.</h2>
+  <p style="max-width:780px;color:var(--muted);font-size:17px">
+    Brewline started as a tiny three-table window on Church Street. Today we roast our own beans in-house every Tuesday, source pastries from a family bakery in Frazer Town, and still write the daily specials by hand on a chalkboard. Whether you're here for a 10-minute espresso or a six-hour writing session, the wifi is yours and the second refill of filter coffee is on us.
+  </p>
+
+  <div class="features">
+    <div class="feature"><span class="ico">☕</span><h3>Single-origin beans</h3><p>Roasted weekly. Currently pouring Ethiopia Guji and Coorg Estate.</p></div>
+    <div class="feature"><span class="ico">🥐</span><h3>Daily bakes</h3><p>Sourdough, croissants, banana bread — out of the oven by 8 am.</p></div>
+    <div class="feature"><span class="ico">📶</span><h3>Work-friendly</h3><p>Strong wifi, plug points at every table, and a no-call corner upstairs.</p></div>
+  </div>
+</section>
+
+<section id="menu">
+  <span class="eyebrow">The menu</span>
+  <h2>Today on the board</h2>
+  <p style="color:var(--muted);max-width:680px">All prices in INR. Add ₹20 for oat or almond milk. We're 100% vegetarian and most items are eggless on request.</p>
+
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <h3>Espresso bar</h3>
+      <div class="item"><div><div class="name">Espresso</div><div class="desc">Double shot, 30 ml</div></div><div class="price">₹140</div></div>
+      <div class="item"><div><div class="name">Cappuccino</div><div class="desc">Espresso, steamed milk, dry foam</div></div><div class="price">₹220</div></div>
+      <div class="item"><div><div class="name">Flat White</div><div class="desc">Velvety microfoam over a double shot</div></div><div class="price">₹240</div></div>
+      <div class="item"><div><div class="name">Latte</div><div class="desc">Vanilla, hazelnut, or caramel +₹30</div></div><div class="price">₹240</div></div>
+      <div class="item"><div><div class="name">Mocha</div><div class="desc">Dark chocolate, espresso, milk</div></div><div class="price">₹280</div></div>
+    </div>
+
+    <div class="menu-card">
+      <h3>Brew bar</h3>
+      <div class="item"><div><div class="name">South-Indian Filter Coffee</div><div class="desc">Chicory blend, served in dabarah</div></div><div class="price">₹120</div></div>
+      <div class="item"><div><div class="name">Pour Over (V60)</div><div class="desc">Choose Ethiopia or Coorg</div></div><div class="price">₹260</div></div>
+      <div class="item"><div><div class="name">AeroPress</div><div class="desc">Bright, single-cup brew</div></div><div class="price">₹240</div></div>
+      <div class="item"><div><div class="name">Cold Brew</div><div class="desc">18-hour steep, served on ice</div></div><div class="price">₹260</div></div>
+      <div class="item"><div><div class="name">Iced Latte</div><div class="desc">Double shot over cold milk</div></div><div class="price">₹250</div></div>
+    </div>
+
+    <div class="menu-card">
+      <h3>Bakes &amp; sweets</h3>
+      <div class="item"><div><div class="name">Butter Croissant</div><div class="desc">Laminated 36 hours, French butter</div></div><div class="price">₹160</div></div>
+      <div class="item"><div><div class="name">Almond Croissant</div><div class="desc">Filled with almond cream</div></div><div class="price">₹220</div></div>
+      <div class="item"><div><div class="name">Banana Bread</div><div class="desc">Walnut + dark chocolate</div></div><div class="price">₹180</div></div>
+      <div class="item"><div><div class="name">Lemon Tart</div><div class="desc">Buttery shell, sharp lemon curd</div></div><div class="price">₹240</div></div>
+      <div class="item"><div><div class="name">Tiramisu Cup</div><div class="desc">Made with our espresso</div></div><div class="price">₹260</div></div>
+    </div>
+
+    <div class="menu-card">
+      <h3>Plates</h3>
+      <div class="item"><div><div class="name">Avocado Toast</div><div class="desc">Sourdough, smashed avo, chilli oil</div></div><div class="price">₹320</div></div>
+      <div class="item"><div><div class="name">Mushroom Toast</div><div class="desc">Garlic mushrooms, ricotta, thyme</div></div><div class="price">₹340</div></div>
+      <div class="item"><div><div class="name">Veg Quiche</div><div class="desc">Spinach &amp; cheddar, side salad</div></div><div class="price">₹360</div></div>
+      <div class="item"><div><div class="name">Paneer Pesto Sandwich</div><div class="desc">Grilled, basil pesto, on focaccia</div></div><div class="price">₹320</div></div>
+      <div class="item"><div><div class="name">Brewline Bowl</div><div class="desc">Quinoa, hummus, roast veg, feta</div></div><div class="price">₹420</div></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="visit">
+  <span class="eyebrow">Visit</span>
+  <h2>Find us, sit a while.</h2>
+  <div class="info">
+    <div class="box">
+      <h3 style="font-size:20px">Hours</h3>
+      <ul class="hours">
+        <li><span>Monday – Friday</span><span>7:30 am — 10:00 pm</span></li>
+        <li><span>Saturday</span><span>8:00 am — 11:00 pm</span></li>
+        <li><span>Sunday</span><span>8:00 am — 9:00 pm</span></li>
+        <li><span>Public holidays</span><span>9:00 am — 8:00 pm</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="font-size:20px">Contact</h3>
+      <p style="margin:8px 0 0">
+        42, 4th Cross, Indiranagar 100ft Road<br/>
+        Bengaluru, Karnataka 560038<br/><br/>
+        <strong>Phone:</strong> +91 98450 12345<br/>
+        <strong>Email:</strong> hello@brewline.cafe<br/>
+        <strong>Instagram:</strong> @brewline.cafe
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Brewline Cafe · Made with espresso and patience.
+</footer>
+
+
+  </body>
+</html>

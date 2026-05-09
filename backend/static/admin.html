@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chatbot — Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  body{font-family:system-ui,sans-serif;max-width:840px;margin:32px auto;padding:0 16px;color:#0f172a}
+  h1{margin:0 0 4px}
+  .muted{color:#64748b}
+  .pill{display:inline-block;background:#dbeafe;color:#1e40af;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
+  .card{border:1px solid #e2e8f0;border-radius:10px;padding:18px;margin:16px 0;background:#fff}
+  .row{display:flex;gap:8px;align-items:center}
+  input[type=file],input[type=text]{flex:1;padding:8px}
+  button{background:#2563eb;color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+  button.ghost{background:#fff;color:#2563eb;border:1px solid #2563eb}
+  button.danger{background:#dc2626}
+  button:disabled{background:#94a3b8;cursor:not-allowed}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid #e2e8f0}
+  th{background:#f8fafc}
+  pre{background:#0f172a;color:#e2e8f0;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px}
+  .stat{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600}
+  .stat.on{background:#dcfce7;color:#166534}.stat.off{background:#fee2e2;color:#991b1b}
+  .status{margin-top:8px;font-size:14px}.ok{color:#166534}.err{color:#991b1b}
+  .header-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  ol{margin:0 0 12px 18px;padding:0;color:#64748b}
+  ol code{background:#f1f5f9;color:#0f172a;padding:1px 6px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="header-row">
+  <div>
+    <h1 id="siteName">Loading…</h1>
+    <div class="muted">Site ID: <span id="siteId" class="pill">—</span></div>
+  </div>
+  <div><a href="/" class="muted">← Back</a></div>
+</div>
+
+<div id="missing" class="card" style="display:none">
+  <h3>No site selected</h3>
+  <p class="muted">Open this page from your bookmarked dashboard URL, or <a href="/">create a new chatbot</a>.</p>
+</div>
+
+<div id="content" style="display:none">
+
+  <div class="card">
+    <h3>Upload document</h3>
+    <p class="muted">Supported: .txt, .md, .pdf · max 1 MB. Upload as many as you want — they all become the bot's knowledge.</p>
+    <div class="row">
+      <input type="file" id="file" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf" />
+      <button id="uploadBtn">Upload</button>
+    </div>
+    <div id="uploadStatus" class="status"></div>
+  </div>
+
+  <div class="card">
+    <h3>Documents</h3>
+    <table>
+      <thead><tr><th>Filename</th><th>Chars</th><th>Status</th><th>Uploaded</th><th></th></tr></thead>
+      <tbody id="docsBody"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Embed on your website</h3>
+    <ol>
+      <li>Upload at least one document above.</li>
+      <li>Copy the snippet below.</li>
+      <li>Paste it before <code>&lt;/body&gt;</code> on any HTML page. Done — chat bubble appears bottom-right.</li>
+    </ol>
+    <pre id="snippet"></pre>
+    <div class="row">
+      <button id="copyBtn">Copy snippet</button>
+      <button id="copyDashBtn" class="ghost">Copy dashboard URL</button>
+      <span id="copyStatus" class="status"></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  const SITE_ID = params.get("siteId");
+
+  if (!SITE_ID) {
+    $("missing").style.display = "block";
+  } else {
+    $("siteId").textContent = SITE_ID;
+    $("content").style.display = "block";
+    boot();
+  }
+
+  async function boot() {
+    try {
+      const res = await fetch(`/sites/${SITE_ID}`);
+      if (!res.ok) {
+        $("content").style.display = "none";
+        $("missing").style.display = "block";
+        $("missing").innerHTML = "<h3>Site not found</h3><p class='muted'>That site ID doesn't exist. <a href='/'>Create a new chatbot →</a></p>";
+        return;
+      }
+      const site = await res.json();
+      $("siteName").textContent = site.name;
+      document.title = "Chatbot — " + site.name;
+    } catch (e) {}
+    $("snippet").textContent = `<script src="${location.origin}/widget.js?siteId=${SITE_ID}" defer><\/script>`;
+    refreshDocs();
+  }
+
+  async function refreshDocs() {
+    const res = await fetch(`/sites/${SITE_ID}/docs`);
+    const docs = await res.json();
+    const body = $("docsBody");
+    body.innerHTML = "";
+    if (!docs.length) {
+      body.innerHTML = `<tr><td colspan="5" class="muted">No documents yet. Upload one above.</td></tr>`;
+      return;
+    }
+    for (const d of docs) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${escapeHtml(d.filename)}</td>
+        <td>${d.char_count.toLocaleString()}</td>
+        <td><span class="stat ${d.is_active ? "on" : "off"}">${d.is_active ? "active" : "deleted"}</span></td>
+        <td>${new Date(d.uploaded_at).toLocaleString()}</td>
+        <td>${d.is_active ? `<button class="danger" data-id="${d.id}">Delete</button>` : ""}</td>`;
+      body.appendChild(tr);
+    }
+    body.querySelectorAll("button.danger").forEach((b) => {
+      b.addEventListener("click", async () => {
+        if (!confirm("Delete this document?")) return;
+        await fetch(`/sites/${SITE_ID}/docs/${b.dataset.id}`, { method: "DELETE" });
+        refreshDocs();
+      });
+    });
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]);
+  }
+
+  $("uploadBtn")?.addEventListener("click", async () => {
+    const f = $("file").files[0];
+    const status = $("uploadStatus");
+    if (!f) { status.textContent = "Pick a file first."; status.className = "status err"; return; }
+    const fd = new FormData();
+    fd.append("file", f);
+    $("uploadBtn").disabled = true;
+    status.textContent = "Uploading...";
+    status.className = "status muted";
+    try {
+      const res = await fetch(`/sites/${SITE_ID}/docs`, { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = "Error: " + (data.detail || res.statusText);
+        status.className = "status err";
+      } else {
+        status.textContent = `Uploaded "${data.filename}" (${data.char_count} chars).`;
+        status.className = "status ok";
+        $("file").value = "";
+        refreshDocs();
+      }
+    } catch (e) {
+      status.textContent = "Network error: " + e.message;
+      status.className = "status err";
+    }
+    $("uploadBtn").disabled = false;
+  });
+
+  $("copyBtn")?.addEventListener("click", () => copy($("snippet").textContent));
+  $("copyDashBtn")?.addEventListener("click", () => copy(location.href));
+
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      $("copyStatus").textContent = " Copied!";
+      $("copyStatus").className = "status ok";
+    } catch (e) {
+      $("copyStatus").textContent = " Copy failed — select & Ctrl/Cmd+C.";
+      $("copyStatus").className = "status err";
+    }
+    setTimeout(() => { $("copyStatus").textContent = ""; }, 2500);
+  }
+</script>
+</body>
+</html>
